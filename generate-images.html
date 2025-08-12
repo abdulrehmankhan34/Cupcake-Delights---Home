@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Cupcake Images</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .image-container { margin: 20px 0; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        button { padding: 10px 20px; margin: 5px; background: #ff6b9d; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Generate Cupcake Images</h1>
+    <p>Click the buttons below to generate and download cupcake images:</p>
+    
+    <div class="image-container">
+        <h3>Double Chocolate Cupcake</h3>
+        <canvas id="double-chocolate" width="300" height="200"></canvas>
+        <br>
+        <button onclick="downloadImage('double-chocolate', 'double-chocolate.jpg')">Download JPG</button>
+    </div>
+
+    <div class="image-container">
+        <h3>Chocolate Mint Cupcake</h3>
+        <canvas id="chocolate-mint" width="300" height="200"></canvas>
+        <br>
+        <button onclick="downloadImage('chocolate-mint', 'chocolate-mint.jpg')">Download JPG</button>
+    </div>
+
+    <div class="image-container">
+        <h3>Vanilla Classic Cupcake</h3>
+        <canvas id="vanilla-classic" width="300" height="200"></canvas>
+        <br>
+        <button onclick="downloadImage('vanilla-classic', 'vanilla-classic.jpg')">Download JPG</button>
+    </div>
+
+    <div class="image-container">
+        <h3>Strawberry Cupcake</h3>
+        <canvas id="strawberry" width="300" height="200"></canvas>
+        <br>
+        <button onclick="downloadImage('strawberry', 'strawberry.jpg')">Download JPG</button>
+    </div>
+
+    <div class="image-container">
+        <h3>Red Velvet Cupcake</h3>
+        <canvas id="red-velvet" width="300" height="200"></canvas>
+        <br>
+        <button onclick="downloadImage('red-velvet', 'red-velvet.jpg')">Download JPG</button>
+    </div>
+
+    <script>
+        // Generate Double Chocolate Cupcake
+        function drawDoubleChocolate() {
+            const canvas = document.getElementById('double-chocolate');
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#2C1810';
+            ctx.fillRect(0, 0, 300, 200);
+            
+            // Cupcake wrapper
+            ctx.fillStyle = '#8B4513';
+            ctx.beginPath();
+            ctx.ellipse(150, 160, 80, 25, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.fillStyle = '#A0522D';
+            ctx.beginPath();
+            ctx.ellipse(150, 155, 75, 20, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Cupcake base
+            ctx.fillStyle = '#8B4513';
+            ctx.beginPath();
+            ctx.ellipse(150, 140, 70, 35, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.fillStyle = '#A0522D';
+            ctx.beginPath();
+            ctx.ellipse(150, 135, 65, 30, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Chocolate frosting
+            ctx.fillStyle = '#4A2C2A';
+            ctx.beginPath();
+            ctx.moveTo(80, 120);
+            ctx.quadraticCurveTo(150, 80, 220, 120);
+            ctx.quadraticCurveTo(200, 100, 150, 90);
+            ctx.quadraticCurveTo(100, 100, 80, 120);
+            ctx.fill();
+            
+            // Chocolate chips
+            ctx.fillStyle = '#2C1810';
+            ctx.beginPath();
+            ctx.arc(120, 110, 3, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(180, 105, 3, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(140, 95, 3, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(160, 100, 3, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Sprinkles
+            ctx.fillStyle = '#FFD700';
+            ctx.save();
+            ctx.translate(91, 89);
+            ctx.rotate(45 * Math.PI / 180);
+            ctx.fillRect(-1, -4, 2, 8);
+            ctx.restore();
+            
+            ctx.fillStyle = '#FF69B4';
+            ctx.save();
+            ctx.translate(201, 94);
+            ctx.rotate(-30 * Math.PI / 180);
+            ctx.fillRect(-1, -4, 2, 8);
+            ctx.restore();
+        }
+
+        // Generate Chocolate Mint Cupcake
+        function drawChocolateMint() {
+            const canvas = document.getElementById('chocolate-mint');
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#2C1810';
+            ctx.fillRect(0, 0, 300, 200);
+            
+            // Cupcake wrapper
+            ctx.fillStyle = '#8B4513';
+            ctx.beginPath();
+            ctx.ellipse(150, 160, 80, 25, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Cupcake base
+            ctx.fillStyle = '#8B4513';
+            ctx.beginPath();
+            ctx.ellipse(150, 140, 70, 35, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Mint frosting
+            ctx.fillStyle = '#98FB98';
+            ctx.beginPath();
+            ctx.moveTo(80, 120);
+            ctx.quadraticCurveTo(150, 80, 220, 120);
+            ctx.quadraticCurveTo(200, 100, 150, 90);
+            ctx.quadraticCurveTo(100, 100, 80, 120);
+            ctx.fill();
+            
+            // Mint leaves decoration
+            ctx.fillStyle = '#228B22';
+            ctx.beginPath();
+            ctx.ellipse(140, 95, 8, 4, 45 * Math.PI / 180, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(160, 90, 8, 4, -45 * Math.PI / 180, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+
+        // Generate Vanilla Classic Cupcake
+        function drawVanillaClassic() {
+            const canvas = document.getElementById('vanilla-classic');
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#FFF8DC';
+            ctx.fillRect(0, 0, 300, 200);
+            
+            // Cupcake wrapper
+            ctx.fillStyle = '#DEB887';
+            ctx.beginPath();
+            ctx.ellipse(150, 160, 80, 25, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Cupcake base
+            ctx.fillStyle = '#F5DEB3';
+            ctx.beginPath();
+            ctx.ellipse(150, 140, 70, 35, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Vanilla frosting
+            ctx.fillStyle = '#FFFACD';
+            ctx.beginPath();
+            ctx.moveTo(80, 120);
+            ctx.quadraticCurveTo(150, 80, 220, 120);
+            ctx.quadraticCurveTo(200, 100, 150, 90);
+            ctx.quadraticCurveTo(100, 100, 80, 120);
+            ctx.fill();
+            
+            // Vanilla bean specks
+            ctx.fillStyle = '#8B7355';
+            for (let i = 0; i < 8; i++) {
+                const x = 100 + Math.random() * 100;
+                const y = 85 + Math.random() * 30;
+                ctx.beginPath();
+                ctx.arc(x, y, 1, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+        }
+
+        // Generate Strawberry Cupcake
+        function drawStrawberry() {
+            const canvas = document.getElementById('strawberry');
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#FFE4E1';
+            ctx.fillRect(0, 0, 300, 200);
+            
+            // Cupcake wrapper
+            ctx.fillStyle = '#DEB887';
+            ctx.beginPath();
+            ctx.ellipse(150, 160, 80, 25, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Cupcake base
+            ctx.fillStyle = '#F5DEB3';
+            ctx.beginPath();
+            ctx.ellipse(150, 140, 70, 35, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Strawberry frosting
+            ctx.fillStyle = '#FFB6C1';
+            ctx.beginPath();
+            ctx.moveTo(80, 120);
+            ctx.quadraticCurveTo(150, 80, 220, 120);
+            ctx.quadraticCurveTo(200, 100, 150, 90);
+            ctx.quadraticCurveTo(100, 100, 80, 120);
+            ctx.fill();
+            
+            // Strawberry seeds
+            ctx.fillStyle = '#8B0000';
+            for (let i = 0; i < 12; i++) {
+                const x = 90 + Math.random() * 120;
+                const y = 85 + Math.random() * 35;
+                ctx.beginPath();
+                ctx.arc(x, y, 1.5, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+        }
+
+        // Generate Red Velvet Cupcake
+        function drawRedVelvet() {
+            const canvas = document.getElementById('red-velvet');
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#8B0000';
+            ctx.fillRect(0, 0, 300, 200);
+            
+            // Cupcake wrapper
+            ctx.fillStyle = '#DEB887';
+            ctx.beginPath();
+            ctx.ellipse(150, 160, 80, 25, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Cupcake base
+            ctx.fillStyle = '#8B0000';
+            ctx.beginPath();
+            ctx.ellipse(150, 140, 70, 35, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Cream cheese frosting
+            ctx.fillStyle = '#F0E68C';
+            ctx.beginPath();
+            ctx.moveTo(80, 120);
+            ctx.quadraticCurveTo(150, 80, 220, 120);
+            ctx.quadraticCurveTo(200, 100, 150, 90);
+            ctx.quadraticCurveTo(100, 100, 80, 120);
+            ctx.fill();
+            
+            // Red sprinkles
+            ctx.fillStyle = '#FF0000';
+            for (let i = 0; i < 15; i++) {
+                const x = 85 + Math.random() * 130;
+                const y = 80 + Math.random() * 40;
+                ctx.fillRect(x, y, 2, 6);
+            }
+        }
+
+        // Download function
+        function downloadImage(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+        }
+
+        // Generate all images when page loads
+        window.onload = function() {
+            drawDoubleChocolate();
+            drawChocolateMint();
+            drawVanillaClassic();
+            drawStrawberry();
+            drawRedVelvet();
+        };
+    </script>
+</body>
+</html>
